@@ -1,13 +1,15 @@
 a, operand, b = input("Введите 2 числа и знак (A + - * / B): ").split()
-print (a, operand, b)
 
-if int(b) == 0:
-    print("на ноль делить нельзя")
-elif operand == "/":   
-    print(int(a) / int(b))
+if operand == "/":
+    if float(b) != 0:
+        print(float(a) / float(b))    
+    else:
+        print("на ноль делить нельзя")   
 elif operand == "*":
-    print(int(a) * int(b))
+    print(float(a) * float(b))
 elif operand == "+":
-    print(int(a) + int(b))
+    print(float(a) + float(b))
 elif operand == "-":
-    print(int(a) - int(b))
+    print(float(a) - float(b))
+else:
+    print("неизвестный знак")

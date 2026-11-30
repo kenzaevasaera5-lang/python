@@ -1,6 +1,6 @@
 numbers = int(input("Введите трехзначное число: "))
-hundreds = numbers // 100
-tenths = numbers // 10 % 10
-decimals = numbers % 10
+hundreds = abs(numbers) // 100
+tens = abs(numbers) // 10 % 10
+ones = abs(numbers) % 10
 
-print(f"{numbers} > {hundreds + tenths + decimals}")
+print(f"{numbers} > {hundreds + tens + ones}")
