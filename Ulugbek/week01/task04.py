@@ -1,5 +1,8 @@
-nember=int(input("Enter a number: "))
-print(nember//100
-print(nember//10%10)
-print(nember%10)
-print(nember//100+nember//10%10+nember%10)
+number = int(input("Введите трёхзначное число: "))
+hundreds = number // 100
+tens = number // 10 % 10
+ones = number % 10
+print(hundreds)
+print(tens)
+print(ones)
+print(hundreds + tens + ones)
