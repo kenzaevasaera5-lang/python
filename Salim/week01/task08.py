@@ -1,4 +1,4 @@
-#[ ] Оценка по баллам 0–100 → A/B/C/D/F; число вне диапазона → ошибка.
+#[x] Оценка по баллам 0–100 → A/B/C/D/F; число вне диапазона → ошибка.
 
 score = int(input("Введите число от 0 до 100: "))
 # 20
@@ -11,7 +11,7 @@ if 0 <= score <= 100:
         print(f"{score} > C")
     elif score <= 80:
         print(f"{score} > B")
-    elif score <= 100:
+    else:
         print(f"{score} > A")
 else:
     print("ошибка")
