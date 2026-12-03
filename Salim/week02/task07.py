@@ -5,10 +5,10 @@ counter = 0
 n = abs(initial_number)
 for i in range(1, n + 1):
     number = n / i
-    print(f"{n} / {i} = {number}")
+    #print(f"{n} / {i} = {number}")
     if number % 1 == 0:
         counter += 1
-        print(f"counter: {counter}")
+        #print(f"counter: {counter}")
 
 if initial_number < 1:
     print(f"Число {initial_number} меньше 1, оно не может быть простым")
@@ -17,13 +17,16 @@ elif counter == 2:
 else:
     print(f"{initial_number} не является простым")
 
-for j in range(1, 100):
-    for i in range(1, j + 1):
-        number = j / i
-        print(f"{j} / {i} = {number}")
-        if number % 1 == 0:
-            counter += 1
-            print(f"counter: {counter}")
-    print(i)
-    #Доделай братан, нужно просто сделать так чтобы каждое простое число из 100 показывалось
-    
+primes = []
+
+for num in range(2, 101):  
+    is_prime = True
+    for divisor in range(2, num): 
+        if num % divisor == 0:
+            is_prime = False
+            break                 
+
+    if is_prime:
+        primes.append(num)
+
+print("Простые числа до 100:", primes)
