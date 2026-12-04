@@ -53,18 +53,17 @@ while True:
     
     prompt = random.choice(phrases).format(user_input)
 
+if not all_input_numbders:
+    print(" ты ничего в целом не вводил, ну зачем ты тааак T_T, Я больше не играю (；一_一)")
+else:
+    total = sum(all_input_numbders)
+    average = total / len(all_input_numbders)
 
-sum = 0
-for i in range(len(all_input_numbders) - 1):
-    sum = all_input_numbders[i] + all_input_numbders[i + 1]
+    all_numbers_sorted = sorted(all_input_numbders, reverse=True)
 
-average = sum / len(all_input_numbders)
-
-all_numbers_sorted = sorted(all_input_numbders, reverse=True)
-
-print("Вот твои результаты")
-print("ты ввел вот эти все цифры: ", *all_input_numbders)
-print(f"Количество введеных цифр: {len(all_input_numbders)}")
-print(f"сумма всех эти цифр: {sum}")   
-print(f"Самое крупное из того что ввел: {all_numbers_sorted[0]}")
-print(f"в среднем все твои цифры выйдут как: {average}")
+    print("Вот твои результаты")
+    print("ты ввел вот эти все цифры: ", *all_input_numbders)
+    print(f"Количество введеных цифр: {len(all_input_numbders)}")
+    print(f"сумма всех эти цифр: {total}")   
+    print(f"Самое крупное из того что ввел: {all_numbers_sorted[0]}")
+    print(f"в среднем все твои цифры выйдут как: {average}")
