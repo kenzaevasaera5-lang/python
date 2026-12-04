@@ -10,7 +10,7 @@ while n != 0:
     n = n // 10
     counter += 1
 
-if n == 0:
+if initial_value == 0:
     print("1 цифра")
 else:
     print(f"Количество цифр в {initial_value} = {counter}")
