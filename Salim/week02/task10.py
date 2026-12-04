@@ -41,7 +41,7 @@ while True:
         prompt = random.choice(random_shit_phrases).format(user_input_str)
         continue
 
-    user_input = abs(int(user_input_str))
+    user_input = int(user_input_str)
 
     if user_input == 0:
         print("О_О, уже надоело? ну ладно T_T...")

@@ -4,7 +4,7 @@ initial_number = int(input("Введите число: "))
 counter = 0
 n = abs(initial_number)
 for i in range(1, n + 1):
-    number = n / i
+    number = n % i
     #print(f"{n} / {i} = {number}")
     if number % 1 == 0:
         counter += 1
@@ -13,7 +13,7 @@ for i in range(1, n + 1):
 if initial_number < 1:
     print(f"Число {initial_number} меньше 1, оно не может быть простым")
 elif counter == 2:
-        print(f"{initial_number} является простым")
+    print(f"{initial_number} является простым")
 else:
     print(f"{initial_number} не является простым")
 

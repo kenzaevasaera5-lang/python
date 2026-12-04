@@ -1,7 +1,7 @@
 # Вывести числа от 1 до n; потом от n до 1; потом только чётные.
 negative_number = True
 while negative_number:
-    n = int(input("Введите чисто: "))
+    n = int(input("Введите число: "))
     if n > 0:
         negative_number = False
     else:
