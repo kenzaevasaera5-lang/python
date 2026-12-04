@@ -13,27 +13,58 @@ phrases = [
     "Вы ввели {} в терминал... Гордитесь этим братик, продолжайте: "
 ]
 
+no_input_phrases = [
+    "Хэй, ну так же не интересно, ты ничего не ввел -_- Давай вводи: ",
+    "Что, а как, а где ввод? o_O, че то я не понял, введи пожалуйста ещё раз: ",
+    "Вы не ввели никаких данных сэр :|, пожалуйста попробуйте ещё раз: ",
+    "Знаешь что сказал немой человек? Правильно, то же что и ты... Ни-Че-Го. Вводи хоть что нибудь пожалуйста: "
+]
 
+random_shit_phrases = [
+    "Ты не цифру, а какую то херню ввел >_< Давай циферки мнее позязя: ",
+    "Ха-ха-ха, очень смешно (ー_ー). а теперь давай циферки вводи: ",
+    "Слушай, я тебе Ня Руськом языке сказал, цифры только вводить надобно: ",
+    "это твое {} звучит не понятно, мне только на циферках пожалуйста, я же робот ;] : "
+]
 
+all_input_numbders = []
 
 prompt = "Добро Шолапывать В Мою Щиталочку UwU!! \n Введи своё число и я под конец посчитаю всё что ты ввел Ня OwO! \n Когда тебе надоест, просто введи НоЛик Чмок <3 (просто циферку 0) \n давай начнем, введи своё первое число: "
 while True:
     user_input_str = input(prompt)
 
     if user_input_str == "":
-        prompt = "Хэй, ну так же не интересно, ты ничего не ввел -_- Давай вводи: "
+        prompt = random.choice(no_input_phrases)
         continue
 
     if not user_input_str.isdigit():
-        prompt = "Ты не цифру а какую то херню ввел >_< Давай циферки мнее позязя: "
+        prompt = random.choice(random_shit_phrases).format(user_input_str)
         continue
 
     user_input = abs(int(user_input_str))
 
     if user_input == 0:
-        print("ОцО, уже надоело? ну ладно((.")
+        print("О_О, уже надоело? ну ладно T_T...")
         break
+
+    all_input_numbders.append(user_input)
+
+
     
     prompt = random.choice(phrases).format(user_input)
 
-   
+
+sum = 0
+for i in range(len(all_input_numbders) - 1):
+    sum = all_input_numbders[i] + all_input_numbders[i + 1]
+
+average = sum / len(all_input_numbders)
+
+all_numbers_sorted = sorted(all_input_numbders, reverse=True)
+
+print("Вот твои результаты")
+print("ты ввел вот эти все цифры: ", *all_input_numbders)
+print(f"Количество введеных цифр: {len(all_input_numbders)}")
+print(f"сумма всех эти цифр: {sum}")   
+print(f"Самое крупное из того что ввел: {all_numbers_sorted[0]}")
+print(f"в среднем все твои цифры выйдут как: {average}")
